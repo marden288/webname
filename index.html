@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Marden | Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Marden</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Profile Picture -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <div class="profile-container">
+      <img src="portfolio website.jpg" alt="Marden Profile Picture" class="profile-pic">
+    </div>
+    <h1>Hello, I'm <span>Marden</span></h1>
+    <h2>Web Developer / Designer / Creator</h2>
+    <p>Building beautiful, functional, and fast digital experiences from Ilocos, Philippines.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn primary">View My Work</a>
+      <a href="#contact" class="btn outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-container">
+      <div class="about-text">
+        <p>I'm a passionate developer from the Philippines with a love for clean code, modern UI, and solving real problems.</p>
+        <p>Currently focused on front-end development, responsive design, and creating fast user-friendly websites & apps.</p>
+        <p>When not coding, you can find me exploring new tech, photography, or local food spots in Ilocos.</p>
+      </div>
+      <div class="about-skills">
+        <h3>Quick Facts</h3>
+        <ul>
+          <li>📍 Based in Ilocos, Philippines</li>
+          <li>💻 3+ years building websites</li>
+          <li>🌐 HTML · CSS · JavaScript · React</li>
+          <li>🛠️ Tailwind / Bootstrap / Git</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section skills-section">
+    <h2 class="section-title">My Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><i class="fab fa-html5"></i> HTML5</div>
+      <div class="skill-card"><i class="fab fa-css3-alt"></i> CSS3 / SCSS</div>
+      <div class="skill-card"><i class="fab fa-js"></i> JavaScript (ES6+)</div>
+      <div class="skill-card"><i class="fab fa-react"></i> React</div>
+      <div class="skill-card"><i class="fab fa-git-alt"></i> Git & GitHub</div>
+      <div class="skill-card"><i class="fas fa-mobile-alt"></i> Responsive Design</div>
+      <div class="skill-card"><i class="fas fa-palette"></i> UI/UX Basics</div>
+      <div class="skill-card"><i class="fas fa-terminal"></i> Terminal / CLI</div>
+    </div>
+  </section>
+
+  <!-- Projects Section (Now clickable with modal video) -->
+  <section id="projects" class="section">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card" onclick="openVideoModal('il_t1WVLNxk')">
+        <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1555066931-bf19c65fd1df?w=800');"></div>
+        <div class="project-info">
+          <h3>E-Commerce Dashboard</h3>
+          <p>React + Tailwind admin panel with charts & dark mode. (Click to watch demo video)</p>
+          <div class="project-links">
+            <a href="https://github.com/yourusername/ecommerce-dashboard" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openVideoModal('P6pFdeZg8LI')">
+        <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800');"></div>
+        <div class="project-info">
+          <h3>Weather App</h3>
+          <p>Real-time weather using OpenWeather API + beautiful UI. (Click to watch demo video)</p>
+          <div class="project-links">
+            <a href="https://github.com/yourusername/weather-app" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" onclick="openVideoModal('qW-ZJ3DJ0MY')">
+        <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800');"></div>
+        <div class="project-info">
+          <h3>Personal Blog</h3>
+          <p>Minimal blog built with HTML, CSS & vanilla JS. (Click to watch demo video)</p>
+          <div class="project-links">
+            <a href="https://github.com/yourusername/personal-blog" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Modal -->
+  <div id="videoModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeVideoModal()">&times;</span>
+      <iframe id="videoPlayer" width="100%" height="500" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+<section id="contact" class="section contact-section">
+  <h2 class="section-title">Get In Touch</h2>
+  <p class="contact-text">Have a project in mind? Let's talk! Fill in the details below.</p>
+  
+  <div class="contact-container">
+    <form id="contactForm" class="contact-form" onsubmit="return sendEmail(event)">
+      <input type="text" id="name" placeholder="Your Name *" required>
+      <input type="email" id="email" placeholder="Your Email *" required>
+      <textarea id="message" placeholder="Your Message... Tell me about your project or idea *" rows="7" required></textarea>
+      <button type="submit" class="btn primary">Send Message</button>
+    </form>
+
+    <div class="contact-info">
+      <p><i class="fas fa-envelope"></i> mardenbarangan0728@gmail.com</p>
+      <p><i class="fas fa-phone"></i> 0995 306 9825</p>
+      <div class="social-links">
+        <a href="https://github.com/marden288" target="_blank" title="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.instagram.com/mardenbarangan/" target="_blank" title="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/@barangan28" target="_blank" title="TikTok">
+          <i class="fab fa-tiktok"></i>  <!-- Note: Font Awesome 6 may fa-tiktok, pero kung hindi gumana, gamitin mo fa-music o change icon -->
+        </a>
+        <a href="https://www.facebook.com/mardenbarangan03" target="_blank" title="Facebook">
+          <i class="fab fa-facebook"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Marden. Made with ❤️ in the Philippines.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        navLinks.classList.remove('active');
+        hamburger.classList.remove('active');
+      });
+    });
+
+    // Video Modal Functions
+    function openVideoModal(videoId) {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('videoPlayer');
+      player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+      modal.style.display = 'block';
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('videoPlayer');
+      player.src = ''; // Stop video
+      modal.style.display = 'none';
+    }
+
+    // Close modal if click outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('videoModal');
+      if (event.target == modal) {
+        closeVideoModal();
+      }
+    }
+
+    // Send Message with pre-filled email
+    function sendMessage() {
+      const email = "hello@marden.dev";
+      const subject = "Inquiry from Your Portfolio";
+      const body = "Hi Marden,%0A%0A" +
+                   "My name is [Your Name], and I saw your amazing portfolio!%0A" +
+                   "I really like your [mention a project or skill, e.g. Weather App].%0A%0A" +
+                   "I would like to discuss [your project idea / collaboration / job offer / etc.].%0A" +
+                   "Looking forward to hearing from you!%0A%0A" +
+                   "Best regards,%0A[Your Name]%0A[Your Contact Info]";
+      const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoLink;
+    }
+  </script>
+
+  
+</body>
+</html>
